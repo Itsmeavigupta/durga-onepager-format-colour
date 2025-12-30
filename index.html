@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Durga Shakti Abhiyan – Production Plan</title>
+    <style>
+        @page { size: A4; margin: 0; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 11px;
+            color: #2D3748;
+            line-height: 1.4;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        
+        .page {
+            width: 210mm;
+            height: 297mm;
+            padding: 10mm 12mm;
+            margin: 0 auto;
+            background: linear-gradient(180deg, #F7FAFC 0%, #EDF2F7 100%);
+            overflow: hidden;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+            color: #fff;
+            padding: 14px 20px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .header-left h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+        
+        .header-left p {
+            font-size: 11px;
+            opacity: 0.9;
+        }
+        
+        .header-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        
+        /* About Section */
+        .about {
+            background: #fff;
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin-bottom: 10px;
+            border-left: 4px solid #667EEA;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+        
+        .about p {
+            font-size: 10px;
+            color: #4A5568;
+        }
+        
+        .about strong { color: #667EEA; }
+        
+        /* Two Column Layout */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        /* Section */
+        .section {
+            background: #fff;
+            border-radius: 8px;
+            padding: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+        
+        .section-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: #667EEA;
+            margin-bottom: 8px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #E2E8F0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        /* Stats */
+        .stats-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+        
+        .stat-box {
+            background: linear-gradient(135deg, #F7FAFC 0%, #EDF2F7 100%);
+            padding: 8px;
+            border-radius: 6px;
+            text-align: center;
+            border: 1px solid #E2E8F0;
+        }
+        
+        .stat-box .num {
+            font-size: 18px;
+            font-weight: 700;
+            color: #667EEA;
+        }
+        
+        .stat-box .label {
+            font-size: 8px;
+            color: #718096;
+            margin-top: 2px;
+        }
+        
+        /* Full Width Section Title */
+        .full-title {
+            background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        /* Village Cards */
+        .village-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .village-card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 10px 8px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            border-top: 3px solid #667EEA;
+        }
+        
+        .village-card.special {
+            border-top-color: #9F7AEA;
+            background: linear-gradient(180deg, #FAF5FF 0%, #fff 100%);
+        }
+        
+        .village-card .emoji { font-size: 22px; margin-bottom: 4px; }
+        .village-card .name { font-size: 9px; font-weight: 700; color: #2D3748; }
+        .village-card .role { font-size: 8px; color: #718096; margin-top: 2px; }
+        .village-card .person { font-size: 9px; color: #667EEA; font-weight: 600; }
+        
+        /* Budget Section */
+        .budget-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 9px;
+        }
+        
+        table th {
+            background: #667EEA;
+            color: #fff;
+            padding: 6px 8px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        table th:last-child { text-align: right; }
+        
+        table td {
+            padding: 6px 8px;
+            border-bottom: 1px solid #E2E8F0;
+            color: #4A5568;
+        }
+        
+        table td:last-child {
+            text-align: right;
+            font-weight: 600;
+            color: #667EEA;
+        }
+        
+        table tr:last-child {
+            background: linear-gradient(135deg, #EBF4FF 0%, #E9D8FD 100%);
+        }
+        
+        table tr:last-child td {
+            font-weight: 700;
+            color: #553C9A;
+            padding: 8px;
+        }
+        
+        /* Highlight Card */
+        .highlight-card {
+            background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+            color: #fff;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .highlight-card .amount {
+            font-size: 22px;
+            font-weight: 700;
+        }
+        
+        .highlight-card .period {
+            font-size: 9px;
+            opacity: 0.9;
+            margin-top: 2px;
+        }
+        
+        .breakdown {
+            background: rgba(255,255,255,0.15);
+            margin-top: 8px;
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 8px;
+            text-align: left;
+        }
+        
+        .breakdown div { margin-bottom: 3px; }
+        
+        .unit-cost {
+            background: #fff;
+            color: #667EEA;
+            padding: 6px;
+            border-radius: 4px;
+            margin-top: 8px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+        
+        /* Flow Section */
+        .flow-container {
+            background: #fff;
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+        
+        .flow-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .flow-step {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .flow-step .circle {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+            color: #fff;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+        
+        .flow-step .desc {
+            font-size: 8px;
+            color: #4A5568;
+            line-height: 1.3;
+        }
+        
+        .flow-arrow {
+            color: #667EEA;
+            font-size: 20px;
+            margin: 0 4px;
+        }
+        
+        /* Payment Section */
+        .payment-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        
+        .payment-card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+        
+        .payment-card h4 {
+            font-size: 10px;
+            color: #667EEA;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .payment-card ul {
+            font-size: 9px;
+            color: #4A5568;
+            padding-left: 14px;
+        }
+        
+        .payment-card li { margin-bottom: 3px; }
+        
+        .payment-flow-box {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 6px;
+        }
+        
+        .pf-item {
+            flex: 1;
+            background: linear-gradient(135deg, #EBF4FF 0%, #F7FAFC 100%);
+            border: 2px solid #667EEA;
+            border-radius: 6px;
+            padding: 6px;
+            text-align: center;
+        }
+        
+        .pf-item strong {
+            display: block;
+            font-size: 9px;
+            color: #553C9A;
+        }
+        
+        .pf-item span {
+            font-size: 7px;
+            color: #718096;
+        }
+        
+        .pf-arrow { color: #667EEA; font-weight: bold; font-size: 16px; }
+        
+        .docs-note {
+            font-size: 8px;
+            color: #718096;
+            text-align: center;
+            margin-top: 6px;
+            padding: 4px;
+            background: #F7FAFC;
+            border-radius: 4px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding-top: 8px;
+            border-top: 2px solid #667EEA;
+            margin-top: auto;
+        }
+        
+        .footer p {
+            font-size: 10px;
+            color: #667EEA;
+            font-weight: 600;
+        }
+        
+        .footer span {
+            font-size: 9px;
+            color: #718096;
+            font-weight: normal;
+        }
+
+        @media print {
+            body { margin: 0; }
+            .page { margin: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <h1>🧶 Durga Shakti Abhiyan</h1>
+                <p>Production Plan | Varitra Foundation</p>
+            </div>
+            <div class="header-badge">👩‍🦰 20 Women Artisans</div>
+        </div>
+        
+        <!-- About -->
+        <div class="about">
+            <p><strong>About the Initiative:</strong> Durga Shakti Abhiyan is a livelihood-generation project focused on woollen sweater production. It engages <strong>20 women artisans</strong> across <strong>3 production centres</strong> under a work-based incentive model. <strong>Kalveri village</strong> serves as the dedicated packing & finishing unit.</p>
+        </div>
+        
+        <!-- Production & Material Stats -->
+        <div class="two-col">
+            <div class="section">
+                <div class="section-title">📊 Production Targets</div>
+                <div class="stats-row">
+                    <div class="stat-box">
+                        <div class="num">100</div>
+                        <div class="label">Sweaters / Week</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="num">400</div>
+                        <div class="label">Sweaters / Month</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="num">5</div>
+                        <div class="label">Per Woman / Week</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="num">20</div>
+                        <div class="label">Total Artisans</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">🧶 Material Consumption</div>
+                <div class="stats-row">
+                    <div class="stat-box">
+                        <div class="num">70g</div>
+                        <div class="label">Wool / Sweater</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="num">14</div>
+                        <div class="label">Sweaters / kg Wool</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="num">7 kg</div>
+                        <div class="label">Weekly Wool Need</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="num">~28 kg</div>
+                        <div class="label">Monthly Wool Need</div>
+                    </div>
+                </div>
+                <div style="background: #F7FAFC; padding: 6px 8px; border-radius: 4px; margin-top: 6px; font-size: 8px; color: #4A5568;">
+                    💰 <strong>Wool:</strong> ₹600/kg &nbsp;|&nbsp; 🔧 <strong>One-time:</strong> Needles ₹400 + Scale ₹1,000
+                </div>
+            </div>
+        </div>
+        
+        <!-- Village Centres -->
+        <div class="full-title">🏘️ Production Centres & Team</div>
+        <div class="village-grid">
+            <div class="village-card">
+                <div class="emoji">📍</div>
+                <div class="name">Phurlak Village</div>
+                <div class="role">Centre Head</div>
+                <div class="person">Madhu</div>
+            </div>
+            <div class="village-card">
+                <div class="emoji">📍</div>
+                <div class="name">Dyal Singh Village</div>
+                <div class="role">Centre Head</div>
+                <div class="person">Meenakshi</div>
+            </div>
+            <div class="village-card">
+                <div class="emoji">📍</div>
+                <div class="name">Shekhpura Village</div>
+                <div class="role">Centre Head</div>
+                <div class="person">Pinki</div>
+            </div>
+            <div class="village-card special">
+                <div class="emoji">📦</div>
+                <div class="name">Kalveri Village</div>
+                <div class="role">Packing Unit</div>
+                <div class="person">Rekha</div>
+            </div>
+        </div>
+        
+        <!-- Budget Section -->
+        <div class="full-title">💰 Budget Overview</div>
+        <div class="budget-grid">
+            <div class="section" style="padding: 8px;">
+                <table>
+                    <tr>
+                        <th>Weekly Cost Items</th>
+                        <th>Amount (₹)</th>
+                    </tr>
+                    <tr>
+                        <td>🧶 Wool Procurement (7 kg @ ₹600/kg)</td>
+                        <td>4,200</td>
+                    </tr>
+                    <tr>
+                        <td>👷 Labour Cost (₹1,000/kg × 7 kg)</td>
+                        <td>7,000</td>
+                    </tr>
+                    <tr>
+                        <td>🚗 Monitoring / Field Visits</td>
+                        <td>300</td>
+                    </tr>
+                    <tr>
+                        <td>📦 Packing @ Kalveri (₹7-10/pc)</td>
+                        <td>700 – 1,000</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Total Weekly</strong></td>
+                        <td><strong>₹12,200 – 12,500</strong></td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div class="highlight-card">
+                <div class="amount">₹49,000 – 50,000</div>
+                <div class="period">Monthly Budget</div>
+                <div class="breakdown">
+                    <div>• <strong>Wool:</strong> ₹16,800 (34%)</div>
+                    <div>• <strong>Labour:</strong> ₹28,000 (57%)</div>
+                    <div>• <strong>Operations:</strong> ₹4,200 (9%)</div>
+                </div>
+                <div class="unit-cost">⚡ Cost per Sweater: ₹122 – 125</div>
+            </div>
+        </div>
+        
+        <!-- Quality Flow -->
+        <div class="full-title">✅ Quality Assurance & Monitoring</div>
+        <div class="flow-container">
+            <div class="flow-row">
+                <div class="flow-step">
+                    <div class="circle">1</div>
+                    <div class="desc">Daily Production<br>Tracking</div>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="circle">2</div>
+                    <div class="desc">Quality Check by<br>Centre Heads</div>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="circle">3</div>
+                    <div class="desc">Packing & Finishing<br>at Kalveri</div>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="circle">4</div>
+                    <div class="desc">Weekly Verification<br>& Documentation</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Payment Systems -->
+        <div class="full-title">💳 Payment Systems</div>
+        <div class="payment-grid">
+            <div class="payment-card">
+                <h4>🏢 Vendor Payments</h4>
+                <ul>
+                    <li>Wool, tools & packing materials</li>
+                    <li>Mode: Cheque / Cash</li>
+                    <li>Released after verification</li>
+                </ul>
+            </div>
+            
+            <div class="payment-card">
+                <h4>👥 Artisan Labour Payments</h4>
+                <div class="payment-flow-box">
+                    <div class="pf-item">
+                        <strong>Varitra Foundation</strong>
+                        <span>Transfers weekly amount</span>
+                    </div>
+                    <span class="pf-arrow">→</span>
+                    <div class="pf-item">
+                        <strong>Sarita Devi</strong>
+                        <span>Distributes to 20 women</span>
+                    </div>
+                </div>
+                <div class="docs-note">✓ Signed Acknowledgements &nbsp; ✓ Production Registers &nbsp; ✓ Payment Records</div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>Durga Shakti Abhiyan <span>| Varitra Foundation | Women Livelihood Initiative</span></p>
+        </div>
+    </div>
+</body>
+</html>
